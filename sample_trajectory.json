@@ -1,0 +1,19 @@
+{
+  "task": "Check CI status for the latest commit and report failures",
+  "expected_output": null,
+  "steps": [
+    {
+      "thought": "Get latest commit SHA on main",
+      "tool_name": "github_get_latest_commit",
+      "tool_input": {"branch": "main"},
+      "observation": "SHA abc123"
+    },
+    {
+      "thought": "Check CI runs for that commit",
+      "tool_name": "github_get_check_runs",
+      "tool_input": {"sha": "abc123"},
+      "observation": "2 checks: lint=pass, tests=fail (3 failing)"
+    }
+  ],
+  "final_output": "CI failing on main (abc123): 3 test failures, lint passed."
+}
